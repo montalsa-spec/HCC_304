@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cx5arrix0kiyr"]
+
+[ext_resource type="Script" uid="uid://b2ew1y63chi4" path="res://home_screen.gd" id="1_olt8n"]
+[ext_resource type="PackedScene" uid="uid://rnp86kjidnlv" path="res://chat_screen.tscn" id="2_fm0op"]
+[ext_resource type="Texture2D" uid="uid://brhqlnl8vb4fo" path="res://gradient.png" id="2_xe7vm"]
+[ext_resource type="PackedScene" uid="uid://bi4kbrd12scie" path="res://diet_screen.tscn" id="3_xe7vm"]
+[ext_resource type="PackedScene" uid="uid://b8jqt45vbi4qq" path="res://map_screen.tscn" id="4_gf7oa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_olt8n"]
+font_size = 10
+
+[node name="HomeScreen" type="Control" unique_id=1364134462]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_olt8n")
+
+[node name="Gradient" type="Sprite2D" parent="." unique_id=2121010358]
+position = Vector2(75.00001, 124.99999)
+scale = Vector2(0.078125, 0.23148148)
+texture = ExtResource("2_xe7vm")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1384461954]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 318.0
+
+[node name="MainMenu" type="MarginContainer" parent="HBoxContainer" unique_id=2107436101]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MainMenu" unique_id=204551872]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer" unique_id=1059165885]
+layout_mode = 2
+
+[node name="GreetingMessage" type="Label" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer3" unique_id=11907800]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Welcome to
+Pulse!"
+label_settings = SubResource("LabelSettings_olt8n")
+horizontal_alignment = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer" unique_id=305565049]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ChatButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4" unique_id=816294762]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Chat"
+
+[node name="DietButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4" unique_id=81100554]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Diet"
+
+[node name="MapButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4" unique_id=117874589]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Map
+"
+
+[node name="ChatScreen" parent="HBoxContainer" unique_id=1709964499 instance=ExtResource("2_fm0op")]
+visible = false
+layout_mode = 2
+
+[node name="DietScreen" parent="HBoxContainer" unique_id=1396746520 instance=ExtResource("3_xe7vm")]
+visible = false
+layout_mode = 2
+
+[node name="MapScreen" parent="HBoxContainer" unique_id=1897697960 instance=ExtResource("4_gf7oa")]
+visible = false
+layout_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1167461932]
+visible = false
+position = Vector2(60, 100)
+zoom = Vector2(2.5, 2.5)
+
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4/ChatButton" to="." method="_on_chat_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4/DietButton" to="." method="_on_diet_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer4/MapButton" to="." method="_on_map_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ChatScreen/VBoxContainer/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="confirmed" from="HBoxContainer/ChatScreen/VBoxContainer/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
+[connection signal="pressed" from="HBoxContainer/DietScreen/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MapScreen/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
+
+[editable path="HBoxContainer/ChatScreen"]
+[editable path="HBoxContainer/DietScreen"]
+[editable path="HBoxContainer/MapScreen"]

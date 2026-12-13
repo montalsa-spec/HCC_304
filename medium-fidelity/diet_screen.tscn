@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bi4kbrd12scie"]
+
+[ext_resource type="Script" uid="uid://dty7c17481e1d" path="res://diet_screen.gd" id="1_od3nk"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=444844615]
+offset_right = 177.0
+offset_bottom = 73.0
+script = ExtResource("1_od3nk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1664648902]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1688810798]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=511406712]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "Home"
+
+[node name="MenuButton" type="Label" parent="VBoxContainer" unique_id=714530361]
+layout_mode = 2
+theme_override_font_sizes/font_size = 3
+text = "Recipes"
+
+[node name="PotatoBox" type="VBoxContainer" parent="VBoxContainer" unique_id=1940267186]
+layout_mode = 2
+
+[node name="PotatoButton" type="OptionButton" parent="VBoxContainer/PotatoBox" unique_id=653275748]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+selected = 0
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "Potato"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "Gratin"
+popup/item_1/id = 1
+popup/item_2/text = "Potato Soup"
+popup/item_2/id = 2
+popup/item_3/text = "Baked Potato"
+popup/item_3/id = 3
+
+[node name="GratinRecipe" type="Label" parent="VBoxContainer/PotatoBox" unique_id=1594683283]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Potato Gratin is....
+This is 100 calories and filling!"
+
+[node name="SoupRecipe" type="Label" parent="VBoxContainer/PotatoBox" unique_id=1103864495]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Potato Soup is....
+This is 200 calories and filling!"
+
+[node name="BakedRecipe" type="Label" parent="VBoxContainer/PotatoBox" unique_id=1601620756]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Baked Potato  is....
+This is 300 calories and filling!"
+
+[node name="RiceBox" type="VBoxContainer" parent="VBoxContainer" unique_id=959615419]
+layout_mode = 2
+
+[node name="RiceButton" type="OptionButton" parent="VBoxContainer/RiceBox" unique_id=1786787011]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+selected = 0
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "Rice"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "Vegetables & Rice"
+popup/item_1/id = 4
+popup/item_2/text = "Pilaf"
+popup/item_2/id = 5
+popup/item_3/text = "Beans & Rice"
+popup/item_3/id = 6
+
+[node name="VegRecipe" type="Label" parent="VBoxContainer/RiceBox" unique_id=316622859]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Vegetables & Rice is....
+This is 400 calories and filling!"
+
+[node name="PilafRecipe" type="Label" parent="VBoxContainer/RiceBox" unique_id=1265425747]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Rice Pilaf is....
+This is 500 calories and filling!"
+
+[node name="BeanRecipe" type="Label" parent="VBoxContainer/RiceBox" unique_id=1255295374]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "The Recipe for Beans & Rice is....
+This is 600 calories and filling!"
+
+[connection signal="item_selected" from="VBoxContainer/PotatoBox/PotatoButton" to="." method="_on_button_item_selected"]
+[connection signal="item_selected" from="VBoxContainer/RiceBox/RiceButton" to="." method="_on_rice_button_item_selected"]

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b8jqt45vbi4qq"]
+
+[ext_resource type="Script" uid="uid://b8y8cjmaeqp1e" path="res://map_screen.gd" id="1_tmbxf"]
+[ext_resource type="Texture2D" uid="uid://c8ls8s5ktl46m" path="res://street-3641050143.png" id="2_tkw7f"]
+[ext_resource type="Texture2D" uid="uid://grfc64pmce2e" path="res://pin.png" id="3_wcttb"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=771609697]
+offset_right = 100.0
+offset_bottom = 150.0
+script = ExtResource("1_tmbxf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=287000280]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2063122717]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1903971296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "Home"
+
+[node name="Searchbar" type="TextEdit" parent="VBoxContainer" unique_id=461409323]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 3
+placeholder_text = "Search"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Map" type="PanelContainer" parent="VBoxContainer" unique_id=919653635]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Street3641050143" type="Sprite2D" parent="VBoxContainer/Map" unique_id=492472528]
+position = Vector2(50, 29)
+scale = Vector2(0.085227266, 0.085227266)
+texture = ExtResource("2_tkw7f")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/Map" unique_id=2120864585]
+layout_mode = 2
+
+[node name="location_one" type="Button" parent="VBoxContainer/Map/NinePatchRect" unique_id=930827407]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 9.000001
+offset_right = 448.0
+offset_bottom = 417.0
+scale = Vector2(0.015, 0.015)
+icon = ExtResource("3_wcttb")
+
+[node name="location_two" type="Button" parent="VBoxContainer/Map/NinePatchRect" unique_id=1536489522]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 39.0
+offset_right = 458.0
+offset_bottom = 447.0
+scale = Vector2(0.015, 0.015)
+icon = ExtResource("3_wcttb")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="VBoxContainer/Map/NinePatchRect" unique_id=45130256]
+initial_position = 1
+dialog_text = "Mark this location for travel?"
+
+[node name="AcceptDialog" type="AcceptDialog" parent="VBoxContainer/Map/NinePatchRect" unique_id=1426082610]
+initial_position = 1
+dialog_text = "Please Connect to the Internet"
+
+[connection signal="pressed" from="VBoxContainer/Map/NinePatchRect/location_one" to="." method="_on_location_one_pressed"]
+[connection signal="pressed" from="VBoxContainer/Map/NinePatchRect/location_two" to="." method="_on_location_two_pressed"]
+[connection signal="confirmed" from="VBoxContainer/Map/NinePatchRect/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

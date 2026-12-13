@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://rnp86kjidnlv"]
+
+[ext_resource type="Script" uid="uid://m32opfp77mn5" path="res://chat_screen.gd" id="1_fh121"]
+[ext_resource type="PackedScene" uid="uid://tark2fhw6xhs" path="res://home_button.tscn" id="2_kkkbx"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=167818203]
+offset_right = 15.0
+offset_bottom = 29.0
+script = ExtResource("1_fh121")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1470028040]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2049818367]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HomeButton" parent="VBoxContainer" unique_id=1592071725 instance=ExtResource("2_kkkbx")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=591259170]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Chatroom"
+horizontal_alignment = 1
+
+[node name="Panel" type="Label" parent="VBoxContainer" unique_id=1251791576]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 3
+text = "Hey, I just Sent a Link. Do you have Time?"
+
+[node name="location_link" type="Button" parent="VBoxContainer" unique_id=221255335]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 5
+text = "Link to location map"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer" unique_id=1405618777]
+custom_minimum_size = Vector2(60, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 3
+placeholder_text = "Type Here"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="VBoxContainer" unique_id=923743283]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(299, 106)
+dialog_text = "Are you sure you want to go to map?"
+
+[connection signal="pressed" from="VBoxContainer/location_link" to="." method="_on_location_link_pressed"]
